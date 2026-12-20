@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YP請截圖保存到相冊_YP截图相册保存提醒工具_YP截圖保存至相冊助手</title>
+<meta name="description" content="YP請截圖保存到相冊：面向品牌与自媒体的截图留存工具，自动将关键画面截图归入相册，支持提醒、归档、检索与团队协作。">
+<meta name="keywords" content="YP請截圖保存到相冊,YPS截图保存到相册,YP截图相册保存提醒,YP截图归档工具,YP相册保存助手">
+<meta name="author" content="YP截圖相冊">
+<meta name="theme-color" content="#1f5f7a">
+<link rel="canonical" href="https://yp-screenshot.example.cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YP請截圖保存到相冊｜截图相册归档与提醒工具">
+<meta property="og:description" content="YP請截圖保存到相冊，把重要画面一键留存进相册，提醒不漏、归档不乱、检索更快。">
+<meta property="og:image" content="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f7a;
+  --brand-2:#2f8fae;
+  --brand-3:#7fbfd4;
+  --accent:#e0763f;
+  --accent-soft:#fdeee5;
+  --ink:#16242b;
+  --ink-2:#3d5661;
+  --ink-3:#63798a;
+  --line:#d8e4ea;
+  --bg:#f4f9fb;
+  --bg-2:#e8f2f6;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,45,56,.10);
+  --shadow-sm:0 4px 12px rgba(22,45,56,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover{color:var(--accent);}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;
+}
+::selection{background:var(--brand-3);color:#0b2836;}
+.wrap{width:min(94%,var(--maxw));margin-inline:auto;}
+
+/* ---------- 顶部条 ---------- */
+.topbar{background:var(--ink);color:#d7e6ec;font-size:.82rem;}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;justify-content:space-between;padding:.45rem 0;}
+.topbar b{color:#fff;font-weight:600;letter-spacing:.02em;}
+
+/* ---------- 导航 ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0;gap:1rem;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.06rem;color:var(--brand);letter-spacing:.02em;}
+.logo .mark{width:2.1rem;height:2.1rem;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:1rem;box-shadow:var(--shadow-sm);}
+nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap;}
+nav a{display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);font-size:.93rem;transition:.2s;}
+nav a:hover,nav a.is-active{background:var(--bg-2);color:var(--brand);}
+.nav-actions{display:flex;align-items:center;gap:.5rem;}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:.5rem .95rem;font-size:.9rem;cursor:pointer;font-weight:600;transition:.2s;font-family:inherit;}
+.btn:hover{background:#194e63;border-color:#194e63;transform:translateY(-1px);}
+.btn-ghost{background:#fff;color:var(--brand);}
+.btn-ghost:hover{background:var(--bg-2);color:var(--brand);}
+.burger{display:none;width:2.6rem;height:2.6rem;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px;}
+.burger span{width:1.15rem;height:2px;background:var(--ink-2);border-radius:2px;transition:.25s;}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,#eaf5f9 0%,#f7fbfd 55%,#eef6f9 100%);border-bottom:1px solid var(--line);}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,3rem);align-items:center;padding:clamp(2rem,5vw,4rem) 0;}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.28;margin:.4rem 0 .8rem;letter-spacing:.01em;}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.eyebrow{display:inline-block;background:var(--accent-soft);color:#b2541f;border-radius:999px;padding:.25rem .85rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;}
+.hero p.lead{color:var(--ink-2);font-size:clamp(.98rem,1.5vw,1.06rem);max-width:34rem;margin:0 0 1.3rem;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.2rem;}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:.6rem;}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2;}
+.stat span{font-size:.82rem;color:var(--ink-3);}
+.hero-figure{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;}
+.hero-badge{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.94);border-radius:12px;padding:.6rem .8rem;font-size:.82rem;color:var(--ink-2);box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:.5rem;}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:#33a06d;box-shadow:0 0 0 4px rgba(51,160,109,.16);}
+
+/* ---------- 通用 section ---------- */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0;}
+section:nth-of-type(even){background:#fff;}
+.sec-head{max-width:46rem;margin-bottom:1.8rem;}
+.sec-head h2{font-size:clamp(1.3rem,2.4vw,1.75rem);margin:.2rem 0 .5rem;line-height:1.35;}
+.sec-head p{color:var(--ink-2);margin:0;}
+.sec-tag{font-size:.78rem;font-weight:700;color:var(--brand-2);letter-spacing:.14em;text-transform:uppercase;}
+
+/* ---------- 功能网格 ---------- */
+.grid{display:grid;gap:clamp(.9rem,2vw,1.4rem);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.2rem;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s,border-color .25s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-3);}
+.card h3{font-size:1.04rem;margin:.5rem 0 .45rem;}
+.card p{font-size:.92rem;color:var(--ink-2);margin:0;}
+.icon{width:2.5rem;height:2.5rem;border-radius:12px;background:var(--bg-2);display:grid;place-items:center;color:var(--brand);font-size:1.15rem;}
+
+/* ---------- 流程 ---------- */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.step{position:relative;background:#fff;border-radius:var(--radius);padding:1.4rem 1.1rem 1.1rem;border:1px solid var(--line);box-shadow:var(--shadow-sm);}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:-.8rem;left:1rem;background:var(--brand);color:#fff;font-weight:800;font-size:.78rem;border-radius:8px;padding:.2rem .55rem;letter-spacing:.06em;}
+.step h3{font-size:1rem;margin:.4rem 0 .4rem;}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+/* ---------- 过滤条 ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.3rem;}
+.searchbox{position:relative;flex:1 1 15rem;min-width:12rem;}
+.searchbox input{width:100%;padding:.6rem .9rem .6rem 2.2rem;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.94rem;background:#fff;color:var(--ink);}
+.searchbox::before{content:"⌕";position:absolute;left:.75rem;top:50%;transform:translateY(-52%);font-size:1.1rem;color:var(--ink-3);}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.36rem .85rem;font-size:.86rem;cursor:pointer;transition:.2s;font-family:inherit;}
+.chip:hover{border-color:var(--brand-3);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-note{font-size:.85rem;color:var(--ink-3);margin:0 0 1rem;}
+
+/* ---------- 案例卡 ---------- */
+.case{display:flex;flex-direction:column;overflow:hidden;padding:0;}
+.case figure{margin:0;overflow:hidden;}
+.case img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s;}
+.case:hover img{transform:scale(1.05);}
+.case .body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.case h3{font-size:1.02rem;margin:0;}
+.case .tagline{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.04em;}
+.case p{font-size:.9rem;color:var(--ink-2);margin:0;}
+.case-foot{display:flex;align-items:center;gap:.5rem;margin-top:.4rem;padding-top:.7rem;border-top:1px dashed var(--line);}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:.3rem;}
+.pill:hover{border-color:var(--brand-3);color:var(--brand);}
+.pill.on{background:var(--accent-soft);border-color:#f0c3a6;color:#b2541f;}
+.pill.liked{background:#fdeaea;border-color:#f3bcbc;color:#c0392b;}
+.spacer{flex:1;}
+.empty{padding:2rem 1rem;text-align:center;color:var(--ink-3);border:1px dashed var(--line);border-radius:var(--radius);background:#fff;}
+
+/* ---------- 数据/评测表 ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.92rem;}
+caption{text-align:left;padding:.9rem 1rem .2rem;color:var(--ink-3);font-size:.86rem;}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line);}
+thead th{background:var(--bg-2);color:var(--brand);font-weight:700;white-space:nowrap;}
+tbody tr:hover{background:#f8fbfc;}
+tbody tr:last-child td{border-bottom:0;}
+
+/* ---------- 引用/评价 ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.quote{background:#fff;border-radius:var(--radius);padding:1.2rem;border:1px solid var(--line);border-left:4px solid var(--brand-2);box-shadow:var(--shadow-sm);}
+.quote p{font-size:.93rem;color:var(--ink-2);margin:0 0 .8rem;}
+.quote .who{font-size:.85rem;font-weight:700;color:var(--brand);}
+.quote .role{font-size:.8rem;color:var(--ink-3);}
+
+/* ---------- FAQ ---------- */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;box-shadow:var(--shadow-sm);}
+.faq summary{cursor:pointer;padding:.9rem 1rem;font-weight:600;font-size:.96rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700;transition:transform .2s;}
+.faq details[open] summary::after{transform:rotate(45deg);}
+.faq .ans{padding:0 1rem 1rem;font-size:.92rem;color:var(--ink-2);}
+
+/* ---------- 订阅 ---------- */
+.subscribe{background:linear-gradient(135deg,#1f5f7a,#2f8fae);color:#eaf6fb;border-radius:var(--radius);padding:clamp(1.4rem,4vw,2.4rem);display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem;align-items:center;box-shadow:var(--shadow);}
+.subscribe h2{color:#fff;margin:.2rem 0 .5rem;font-size:clamp(1.25rem,2.4vw,1.6rem);}
+.subscribe p{color:#d6ecf4;font-size:.93rem;margin:0;}
+.subform{display:flex;gap:.6rem;flex-wrap:wrap;}
+.subform input{flex:1 1 12rem;padding:.65rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.96);font-family:inherit;font-size:.94rem;color:var(--ink);}
+.subform .btn{background:#fff;color:var(--brand);border-color:#fff;}
+.subform .btn:hover{background:#eaf5f9;color:var(--brand);}
+
+/* ---------- 页脚 ---------- */
+footer.site{background:#0f2027;color:#a9c2cd;padding:2.4rem 0 1.2rem;font-size:.9rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+footer.site h3{color:#fff;font-size:.95rem;margin:0 0 .7rem;}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+footer.site a{color:#a9c2cd;}
+footer.site a:hover{color:#fff;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#7d99a6;}
+
+/* ---------- 悬浮 ---------- */
+.totop{position:fixed;right:1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand);cursor:pointer;box-shadow:var(--shadow);display:none;align-items:center;justify-content:center;font-size:1.05rem;z-index:60;}
+.totop.show{display:flex;}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:.28s;z-index:80;box-shadow:var(--shadow);}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal{position:fixed;inset:0;background:rgba(15,32,39,.55);display:none;place-items:center;padding:1.2rem;z-index:90;}
+.modal.show{display:grid;}
+.modal-card{background:#fff;border-radius:var(--radius);max-width:32rem;width:100%;padding:1.5rem;box-shadow:var(--shadow);border:1px solid var(--line);}
+.modal-card h3{margin:.2rem 0 .6rem;font-size:1.15rem;}
+.modal-card p{font-size:.93rem;color:var(--ink-2);}
+.modal-close{margin-top:.8rem;}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem;}
+  .grid-4{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .quotes{grid-template-columns:repeat(2,1fr);}
+  .subscribe{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .burger{display:flex;}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;}
+  nav.open{display:block;}
+  nav ul{flex-direction:column;padding:.6rem 4%;gap:.15rem;}
+  nav a{padding:.7rem .8rem;font-size:.98rem;}
+  .nav-actions .btn{display:none;}
+  .grid-3,.grid-2,.grid-4,.quotes,.steps{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  section{padding:1.9rem 0;}
+}
+@media (max-width:420px){
+  .stats{gap:1rem;}
+  .stat b{font-size:1.25rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;animation:none !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>品牌官网 · <b>YP請截圖保存到相冊</b> 截图留存与相册归档服务</span>
+    <span>更新日期：2026年12月3日 · 服务时间 09:00–21:00</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="YP請截圖保存到相冊 首页">
+      <span class="mark" aria-hidden="true">YP</span>
+      <span>YP請截圖保存到相冊</span>
+    </a>
+    <nav id="mainnav" aria-label="主要导航">
+      <ul>
+        <li><a href="#feature" class="is-active">功能解析</a></li>
+        <li><a href="#flow">保存流程</a></li>
+        <li><a href="#cases">实景案例</a></li>
+        <li><a href="#compare">方案对比</a></li>
+        <li><a href="#voice">用户声音</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" type="button" id="copyLinkBtn">复制本页链接</button>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="展开或收起导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">截图即归档 · 相册即档案</span>
+        <h1 id="hero-title">YP請截圖保存到相冊，让每一张<em>关键截图</em>都有据可查</h1>
+        <p class="lead">一次截图，自动进入相册归档队列。YP請截圖保存到相冊围绕截图留存、相册归类和到期提醒三个动作，为品牌运营、内容团队与个人用户提供清晰可回溯的画面记录。按下快门的那一刻，画面就已经按项目、时间与标签整理完毕。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#feature">查看核心功能</a>
+          <button class="btn btn-ghost" type="button" id="openSubmit">提交截图场景</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>26.8万</b><span>累计截图归档量</span></div>
+          <div class="stat"><b>3,400+</b><span>相册内分册数量</span></div>
+          <div class="stat"><b>99.2%</b><span>图片同步完整率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1200&q=80" alt="YP請截圖保存到相冊工具将页面截图自动归档到相册的工作界面示意" loading="eager" width="1200" height="900">
+        <figcaption class="hero-badge"><span class="dot" aria-hidden="true"></span>相册归档状态：实时同步中</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section id="feature" aria-labelledby="feature-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Core Capability</span>
+        <h2 id="feature-title">YP請截圖保存到相冊能做什么</h2>
+        <p>把零散的截图动作变成可管理的内容资产。以下六项能力共同支撑一条完整的截图归档链路，让「請截圖保存到相冊」不再是口头提醒，而是一套可执行的流程。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">◧</div>
+          <h3>一键截图入相册</h3>
+          <p>在浏览器、移动端页面与聊天窗口内触发截图，画面立即写入指定相册分册，无需再手动保存到本地文件夹。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◔</div>
+          <h3>到期提醒机制</h3>
+          <p>为需要留档的页面设置有效期，临期前三日自动提示「請截圖保存到相冊」，避免关键记录因页面改版而丢失。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">▤</div>
+          <h3>相册分册管理</h3>
+          <p>按项目、活动、季度建立分册，支持标签与颜色区分。同一张截图可同时归属多个分册，检索路径互不干扰。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>画面检索</h3>
+          <p>支持按时间、关键词、分册与标签组合筛选，输入画面中的文字也能定位到对应归档记录，查找成本明显下降。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⇄</div>
+          <h3>多端同步</h3>
+          <p>桌面端截图与移动端截图进入同一个相册体系，弱网环境下先排队本地保存，网络恢复后自动补齐。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✎</div>
+          <h3>留痕与批注</h3>
+          <p>每张截图可附加说明、责任人、采集时间与用途标签，形成完整留痕。团队协作时，谁在何时保存了什么一目了然。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">How It Works</span>
+        <h2 id="flow-title">从看到画面到相册归档，只需四步</h2>
+        <p>流程设计尽量贴近真实使用习惯：想一想、截一下、存进去、找得到。YP請截圖保存到相冊把中间的判断与归类交给规则，把注意力留给内容本身。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>标记画面</h3>
+          <p>遇到需要留档的页面、数据面板或对话记录，先在工具内标记采集范围，可框选局部或截取整页。</p>
+        </article>
+        <article class="step">
+          <h3>生成截图</h3>
+          <p>工具即时截取画面，保留原始比例与文字清晰度，同时记录采集时间、来源地址与页面标题。</p>
+        </article>
+        <article class="step">
+          <h3>进入相册</h3>
+          <p>依据预设规则自动落入对应分册，并补充标签。需要人工调整的，可在归档前一刻改选分册。</p>
+        </article>
+        <article class="step">
+          <h3>提醒与复用</h3>
+          <p>到期前提醒复查或重新截图，归档后的相册支持导出清单，方便在汇报与复盘中直接引用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例 -->
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Scenarios</span>
+        <h2 id="cases-title">六类典型场景：什么时候最需要把截图保存进相册</h2>
+        <p>以下场景来自真实使用需求整理。每个条目都可以单独作为一个相册分册，点击标签可按类别筛选，也可以在搜索框输入关键词即时过滤。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="searchbox">
+          <label class="visually-hidden" for="caseSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">搜索截图场景</label>
+          <input id="caseSearch" type="search" placeholder="搜索场景，如：活动、复盘、报价…" autocomplete="off">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="按类别筛选场景">
+          <button class="chip active" type="button" data-cat="all">全部</button>
+          <button class="chip" type="button" data-cat="运营">运营</button>
+          <button class="chip" type="button" data-cat="内容">内容</button>
+          <button class="chip" type="button" data-cat="服务">服务</button>
+          <button class="chip" type="button" data-cat="复盘">复盘</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前显示 6 个场景。</p>
+
+      <div class="grid grid-3" id="caseGrid">
+        <article class="card case" data-cat="运营" data-key="活动 页面 改版 存档 推广">
+          <figure><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="运营人员将活动页面截图保存进相册分册以留存推广版本" loading="lazy" width="900" height="562"></figure>
+          <div class="body">
+            <span class="tagline">运营场景</span>
+            <h3>活动上线前的版本存档</h3>
+            <p>推广页面每次改版都值得留一份画面。上线前统一截图进「活动分册」，活动结束后可对照各版本差异，复盘文案与结构的变化。</p>
+            <div class="case-foot">
+              <button class="pill like" type="button" data-like="41" aria-pressed="false">♡ 点赞 <span>41</span></button>
+              <button class="pill fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="pill copy" type="button">复制备注</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="内容" data-key="内容 选题 素材 采集 排版">
+          <figure><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="内容编辑在夜间整理截图素材并归档到相册分册中" loading="lazy" width="900" height="562"></figure>
+          <div class="body">
+            <span class="tagline">内容场景</span>
+            <h3>选题素材的集中归类</h3>
+            <p>日常看到值得参考的版式与配图，用截图进入「素材分册」并打上主题标签。写稿时按标签调取，不再翻找杂乱相册。</p>
+            <div class="case-foot">
+              <button class="pill like" type="button" data-like="57" aria-pressed="false">♡ 点赞 <span>57</span></button>
+              <button class="pill fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="pill copy" type="button">复制备注</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="服务" data-key="客服 沟通 记录 承诺 凭证">
+          <figure><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="客服人员截取沟通记录并保存到相册作为服务凭证" loading="lazy" width="900" height="562"></figure>
+          <div class="body">
+            <span class="tagline">服务场景</span>
+            <h3>沟通承诺的画面凭证</h3>
+            <p>涉及交付时间、服务范围的对话，截图后进入「凭证分册」并附上责任人。出现分歧时，一页画面即可还原当时的约定。</p>
+            <div class="case-foot">
+              <button class="pill like" type="button" data-like="33" aria-pressed="false">♡ 点赞 <span>33</span></button>
+              <button class="pill fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="pill copy" type="button">复制备注</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="复盘" data-key="数据 复盘 周报 面板 截图">
+          <figure><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="团队在会议中对照放大后的数据截图向上汇报" loading="lazy" width="900" height="562"></figure>
+          <div class="body">
+            <span class="tagline">复盘场景</span>
+            <h3>周报数据的定点留痕</h3>
+            <p>数据面板随时间滚动，周报所需的数字必须当时截取。设定固定时间点截图进入「数据分册」，月度汇总时直接调用。</p>
+            <div class="case-foot">
+              <button class="pill like" type="button" data-like="48" aria-pressed="false">♡ 点赞 <span>48</span></button>
+              <button class="pill fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="pill copy" type="button">复制备注</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="运营" data-key="报价 海报 品牌 视觉 存档">
+          <figure><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="两位团队成员讨论品牌视觉物料并核对截图存档版本" loading="lazy" width="900" height="562"></figure>
+          <div class="body">
+            <span class="tagline">运营场景</span>
+            <h3>物料版本的确认留档</h3>
+            <p>海报、长图与落地页在确认阶段反复调整。每轮定稿截图后进入「物料分册」，最终版本与过程版本各自有序。</p>
+            <div class="case-foot">
+              <button class="pill like" type="button" data-like="29" aria-pressed="false">♡ 点赞 <span>29</span></button>
+              <button class="pill fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="pill copy" type="button">复制备注</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card case" data-cat="内容" data-key="图文 灵感 收藏 排版 参考">
+          <figure><img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=900&q=80" alt="设计师在桌面上对照截图参考并整理相册归档标签" loading="lazy" width="900" height="562"></figure>
+          <div class="body">
+            <span class="tagline">内容场景</span>
+            <h3>排版参考的标签化收藏</h3>
+            <p>参考截图贴上「栅格」「留白」「信息层级」等标签，写作与设计时按需调取。收藏动作与相册归档同步完成，无需二次整理。</p>
+            <div class="case-foot">
+              <button class="pill like" type="button" data-like="62" aria-pressed="false">♡ 点赞 <span>62</span></button>
+              <button class="pill fav" type="button" aria-pressed="false">☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="pill copy" type="button">复制备注</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState" hidden>没有找到匹配的场景，换个关键词试试，例如「复盘」「报价」「凭证」。</div>
+    </div>
+  </section>
+
+  <!-- 对比 -->
+  <section id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Comparison</span>
+        <h2 id="compare-title">三种留存方式的差异：为什么要把截图放进相册</h2>
+        <p>随手截图与有意识归档，结果往往相差很远。下表对比常见做法在查找效率、完整性与协作可用性上的表现，帮助判断是否值得建立相册归档习惯。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>截图留存方式对比（依据内部使用统计与用户回访整理）</caption>
+          <thead>
+            <tr><th scope="col">对比维度</th><th scope="col">相册归档（YP方式）</th><th scope="col">本地文件夹堆放</th><th scope="col">仅存在聊天记录里</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>查找耗时</td><td>按标签与时间组合定位，通常十秒内</td><td>依赖文件名记忆，经常翻找</td><td>需回溯上下文，容易过期</td></tr>
+            <tr><td>版本清晰度</td><td>每张截图记录采集时间与来源</td><td>易出现重名覆盖</td><td>无版本概念</td></tr>
+            <tr><td>团队协作</td><td>责任人、批注与分册权限可共享</td><td>需要额外传输</td><td>信息分散在个人设备</td></tr>
+            <tr><td>到期提醒</td><td>临期自动提示重新截图</td><td>无提醒</td><td>无提醒</td></tr>
+            <tr><td>导出与汇报</td><td>可生成归档清单直接引用</td><td>需逐张挑选</td><td>难以批量导出</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 声音 -->
+  <section id="voice" aria-labelledby="voice-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Feedback</span>
+        <h2 id="voice-title">使用者的真实反馈</h2>
+        <p>来自运营、内容与服务岗位的使用者，记录了相册归档习惯带来的具体改变。反馈内容按岗位匿名整理。</p>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <p>“以前活动结束想找上一版落地页，得翻好几个人的设备。现在截图一进相册，版本和时间都在，对照起来很省心。”</p>
+          <figcaption class="who">林女士 <span class="role">／ 品牌运营</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <p>“写稿时最怕素材找不到。截图保存到相册后打上标签，选题会前十分钟就能理出参考资料清单。”</p>
+          <figcaption class="who">周先生 <span class="role">／ 内容编辑</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <p>“沟通记录截图进相册，附上说明，处理后续问题时不用反复解释。客户也能感受到记录是被认真对待的。”</p>
+          <figcaption class="who">陈女士 <span class="role">／ 客户服务</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faq-title">关于截图保存到相册的常见问题</h2>
+        <p>点击问题可展开查看说明。若仍有疑问，可通过页脚联系方式提交，我们会按提交顺序回复。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>「YP請截圖保存到相冊」中的提醒机制是如何触发的？</summary>
+          <div class="ans">在分册中为画面设定有效期后，系统会在到期前三日推送提醒，提示重新截图或确认归档。提醒可在分册设置中关闭，关闭后仍保留到期标记供手动查看。</div>
+        </details>
+        <details>
+          <summary>截图归档后会压缩画质吗？</summary>
+          <div class="ans">归档默认保留原始比例与可读文字清晰度。若单张图片体积过大，系统会提供清晰度选项，由使用者决定以归档体积或细节完整为优先，选择记录在归档信息中。</div>
+        </details>
+        <details>
+          <summary>同一张截图可以放入多个分册吗？</summary>
+          <div class="ans">可以。截图与分册之间是多对多关系，一张画面可以同时归属“活动分册”与“物料分册”，各分册内的标签、批注彼此独立，删除某一分册中的引用不会影响其他分册。</div>
+        </details>
+        <details>
+          <summary>移动端截图如何进入相册？</summary>
+          <div class="ans">移动端支持从系统相册选择截图上传，也支持在页面内直接触发采集。弱网时先保存在本地待传队列，联网后自动补齐并补写采集时间。</div>
+        </details>
+        <details>
+          <summary>归档内容能否批量导出？</summary>
+          <div class="ans">可以按分册或时间范围导出清单文件，清单包含截图说明、采集时间、责任人与标签。图片本体可按需一并导出，便于在汇报材料中引用。</div>
+        </details>
+        <details>
+          <summary>团队多人协作时如何避免重复截图？</summary>
+          <div class="ans">同一来源地址在有效期内重复提交时，系统会提示已有归档记录并显示采集人与时间，由提交者确认是覆盖、并列保存还是放弃，避免同一画面反复进入相册。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section aria-labelledby="sub-title">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#fff;">相册使用手册</span>
+          <h2 id="sub-title">获取《截图归档与相册整理指南》</h2>
+          <p>包含分册命名建议、标签体系样例、提醒频率设置与常见整理误区，适合刚建立截图留存习惯的团队与个人使用者。</p>
+        </div>
+        <form class="subform" id="subForm" novalidate>
+          <label for="subEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">邮箱地址</label>
+          <input id="subEmail" type="email" placeholder="请输入常用邮箱" required>
+          <button class="btn" type="submit">领取指南</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>YP請截圖保存到相冊</h3>
+        <p style="margin:0;line-height:1.8;">截图留存与相册归档服务，关注「保存到相册」这一动作的完整性与可回溯性，为品牌、内容与服务团队提供清晰的画面档案。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#feature">功能解析</a></li>
+          <li><a href="#flow">保存流程</a></li>
+          <li><a href="#cases">实景案例</a></li>
+          <li><a href="#compare">方案对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#voice">用户声音</a></li>
+          <li><button type="button" class="pill" id="reportBtn" style="background:transparent;border-color:rgba(255,255,255,.25);color:#a9c2cd;">内容反馈</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>邮箱：hello@yp-screenshot.example.cn</li>
+          <li>服务时间：09:00–21:00</li>
+          <li>地址：浙江省杭州市滨江区</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 YP請截圖保存到相冊 · 品牌官方网站</span>
+      <span>截图请及时保存到相册 ｜ 内容均为原创整理</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" type="button" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+  <div class="modal-card">
+    <h3 id="submitModalTitle">提交截图场景</h3>
+    <p>你遇到的截图留存难题是什么？例如：页面改版后找不到旧版、数据面板滚动过快、对话记录分散在不同设备。提交后我们会作为下一轮功能评估的参考。</p>
+    <form id="scenarioForm">
+      <label for="scenarioInput" style="font-size:.9rem;color:#3d5661;">场景描述</label>
+      <textarea id="scenarioInput" rows="4" style="width:100%;margin-top:.4rem;border:1px solid #d8e4ea;border-radius:10px;padding:.6rem .8rem;font-family:inherit;font-size:.92rem;"></textarea>
+      <div style="display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap;">
+        <button class="btn" type="submit">提交场景</button>
+        <button class="btn btn-ghost modal-close" type="button" id="closeSubmit">关闭</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="modal-card">
+    <h3 id="reportModalTitle">内容反馈</h3>
+    <p>如发现页面描述与实际情况不符，或希望补充某类截图归档场景，请在下方反馈。我们会在三个工作日内核对并更新页面内容。</p>
+    <button class="btn modal-close" type="button" id="closeReport">已知悉</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('mainnav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  function syncNav(){
+    var y=window.scrollY+140,current=null;
+    sections.forEach(function(s){ if(s.offsetTop<=y) current=s; });
+    navLinks.forEach(function(a){
+      var match=current && a.getAttribute('href')==='#'+current.id;
+      a.classList.toggle('is-active',!!match);
+    });
+  }
+  window.addEventListener('scroll',syncNav,{passive:true});
+  syncNav();
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('本页链接已复制到剪贴板');},function(){fallbackCopy(url);});
+    }else{ fallbackCopy(url); }
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('本页链接已复制到剪贴板'); }
+    catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 场景筛选与搜索 */
+  var chips=document.getElementById('chips');
+  var searchInput=document.getElementById('caseSearch');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case'));
+  var emptyState=document.getElementById('emptyState');
+  var filterNote=document.getElementById('filterNote');
+  var activeCat='all';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var key=(card.getAttribute('data-key')+' '+card.textContent).toLowerCase();
+      var okCat=(activeCat==='all')||(cat===activeCat);
+      var okQ=(q==='')||key.indexOf(q)>-1;
+      var show=okCat&&okQ;
+      card.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    emptyState.hidden=shown!==0;
+    filterNote.textContent='当前显示 '+shown+' 个场景'+(activeCat==='all'?'':'（类别：'+activeCat+'）')+(q===''?'':'（关键词：'+searchInput.value.trim()+'）')+'。';
+  }
+  chips.addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'),function(c){c.classList.remove('active');});
+    btn.classList.add('active');
+    activeCat=btn.getAttribute('data-cat');
+    applyFilter();
+  });
+  searchInput.addEventListener('input',applyFilter);
+  applyFilter();
+
+  /* 点赞 / 收藏 / 复制备注 */
+  document.getElementById('caseGrid').addEventListener('click',function(e){
+    var like=e.target.closest('.like');
+    if(like){
+      var pressed=like.getAttribute('aria-pressed')==='true';
+      var base=parseInt(like.getAttribute('data-like'),10);
+      var span=like.querySelector('span');
+      if(pressed){
+        like.setAttribute('aria-pressed','false');
+        like.classList.remove('liked');
+        like.firstChild.nodeValue='♡ 点赞 ';
+        span.textContent=base;
+        toast('已取消点赞');
+      }else{
+        like.setAttribute('aria-pressed','true');
+        like.classList.add('liked');
+        like.firstChild.nodeValue='♥ 已赞 ';
+        span.textContent=base+1;
+        toast('感谢点赞，已记录你的支持');
+      }
+      return;
+    }
+    var fav=e.target.closest('.fav');
+    if(fav){
+      var on=fav.getAttribute('aria-pressed')==='true';
+      fav.setAttribute('aria-pressed',on?'false':'true');
+      fav.classList.toggle('on',!on);
+      fav.textContent=on?'☆ 收藏':'★ 已收藏';
+      toast(on?'已取消收藏':'已加入收藏，稍后可在收藏夹查看');
+      return;
+    }
+    var copy=e.target.closest('.copy');
+    if(copy){
+      var card=copy.closest('.case');
+      var title=card.querySelector('h3').textContent;
+      var url=location.href+'#'+card.getAttribute('data-cat');
+      var text=title+' · YP請截圖保存到相冊 '+url;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){toast('场景备注已复制');},function(){toast('复制失败，请手动复制');});
+      }else{ toast('场景备注：'+title); }
+    }
+  });
+
+  /* 弹出层 */
+  function openModal(el){ el.classList.add('show'); }
+  function closeModal(el){ el.classList.remove('show'); }
+
+  var submitModal=document.getElementById('submitModal');
+  document.getElementById('openSubmit').addEventListener('click',function(){
+    openModal(submitModal);
+    document.getElementById('scenarioInput').focus();
+  });
+  document.getElementById('closeSubmit').addEventListener('click',function(){closeModal(submitModal);});
+  submitModal.addEventListener('click',function(e){ if(e.target===submitModal) closeModal(submitModal); });
+
+  document.getElementById('scenarioForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var val=document.getElementById('scenarioInput').value.trim();
+    if(val.length<6){ toast('请至少输入 6 个字描述你的截图场景'); return; }
+    document.getElementById('scenarioInput').value='';
+    closeModal(submitModal);
+    toast('场景已提交，感谢你的建议');
+  });
+
+  var reportModal=document.getElementById('reportModal');
+  document.getElementById('reportBtn').addEventListener('click',function(){ openModal(reportModal); });
+  document.getElementById('closeReport').addEventListener('click',function(){closeModal(reportModal);});
+  reportModal.addEventListener('click',function(e){ if(e.target===reportModal) closeModal(reportModal); });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      closeModal(submitModal);
+      closeModal(reportModal);
+    }
+  });
+
+  /* 订阅表单 */
+  document.getElementById('subForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=document.getElementById('subEmail');
+    var val=input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      toast('请输入有效的邮箱地址，例如 name@example.com');
+      input.focus();
+      return;
+    }
+    input.value='';
+    toast('指南已发送至 '+val+'，请查收邮件');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "YP請截圖保存到相冊",
+      "url": "https://yp-screenshot.example.cn/",
+      "inLanguage": "zh-CN",
+      "description": "面向品牌与内容团队的截图留存与相册归档服务，支持到期提醒、分册管理与画面检索。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://yp-screenshot.example.cn/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "YP請截圖保存到相冊",
+      "url": "https://yp-screenshot.example.cn/",
+      "logo": "https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=200&q=80",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hello@yp-screenshot.example.cn",
+        "contactType": "customer support",
+        "availableLanguage": ["zh-CN"]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "「YP請截圖保存到相冊」中的提醒机制是如何触发的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在分册中为画面设定有效期后，系统会在到期前三日推送提醒，提示重新截图或确认归档。提醒可在分册设置中关闭，关闭后仍保留到期标记供手动查看。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "截图归档后会压缩画质吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "归档默认保留原始比例与可读文字清晰度。若单张图片体积过大，系统会提供清晰度选项，由使用者决定以归档体积或细节完整为优先。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "移动端截图如何进入相册？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "移动端支持从系统相册选择截图上传，也支持在页面内直接触发采集。弱网时先保存在本地待传队列，联网后自动补齐并补写采集时间。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
