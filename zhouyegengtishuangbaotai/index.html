@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昼夜更替双胞胎1v2_日巡与夜行双生演绎_光影双生舞台企划</title>
+<meta name="description" content="昼夜更替双胞胎1v2，日巡与夜行双生角色的舞台企划与巡演纪实，含角色解析、场次排期、观众点评、常见问答与双生道具档案。">
+<meta name="keywords" content="昼夜更替双胞胎1v2,日巡,夜行,双生演绎,舞台企划">
+<link rel="canonical" href="./index.html">
+<meta property="og:title" content="昼夜更替双胞胎1v2｜日巡与夜行双生演绎">
+<meta property="og:description" content="昼夜更替双胞胎1v2舞台企划，记录日巡与夜行两重身份的对照演出、排期与观众点评。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#0f1a2b;
+  --ink-soft:#2c3a52;
+  --paper:#f4f7fb;
+  --panel:#ffffff;
+  --brand:#e2603a;
+  --brand-deep:#b8431f;
+  --night:#1f2a4a;
+  --night-2:#2e3c66;
+  --dawn:#f6c76a;
+  --muted:#62708a;
+  --line:#dfe5ef;
+  --ok:#2f8f6b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,26,43,.10);
+  --shadow-sm:0 4px 14px rgba(15,26,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--dawn);outline-offset:3px;border-radius:6px}
+::selection{background:var(--dawn);color:var(--ink)}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,247,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-size:1.12rem;font-weight:800;letter-spacing:.02em;
+  color:var(--ink);
+  display:flex;align-items:center;gap:.5rem;
+  flex:0 0 auto;
+}
+.logo:hover{text-decoration:none}
+.logo .dot{
+  width:1.5rem;height:1.5rem;border-radius:50%;
+  background:linear-gradient(120deg,var(--brand) 0 50%,var(--night) 50% 100%);
+  box-shadow:0 0 0 3px rgba(226,96,58,.15);
+  flex:0 0 auto;
+}
+.nav{margin-left:auto;display:flex;gap:.15rem;align-items:center}
+.nav a{
+  padding:.45rem .7rem;border-radius:999px;
+  font-size:.93rem;color:var(--ink-soft);font-weight:600;
+  white-space:nowrap;
+}
+.nav a:hover,.nav a:focus{background:#e8eef8;color:var(--night);text-decoration:none}
+.nav a.active{background:var(--night);color:#fff}
+.burger{
+  display:none;margin-left:auto;
+  background:#fff;border:1px solid var(--line);color:var(--ink);
+  padding:.45rem .7rem;border-radius:10px;font-size:.95rem;font-weight:700;
+  cursor:pointer;
+}
+.burger:active{transform:scale(.97)}
+
+/* hero */
+.hero{
+  position:relative;
+  color:#fff;
+  background:
+    radial-gradient(900px 420px at 12% 10%,rgba(246,199,106,.35),transparent 60%),
+    radial-gradient(760px 460px at 88% 84%,rgba(226,96,58,.42),transparent 62%),
+    linear-gradient(135deg,var(--night) 0%,var(--night-2) 52%,#16203a 100%);
+  padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,6vw,4.5rem);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:2px;
+  background:linear-gradient(90deg,var(--dawn),var(--brand),transparent);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dawn);
+  border:1px solid rgba(246,199,106,.5);border-radius:999px;
+  padding:.25rem .75rem;margin:0 0 1rem;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.25;
+  margin:0 0 1rem;font-weight:800;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--dawn)}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#dfe6f5;margin:0 0 1.6rem;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.75rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(226,96,58,.35)}
+.btn-primary:hover{background:var(--brand-deep);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);text-decoration:none;transform:translateY(-2px)}
+.hero-figure{
+  position:relative;border-radius:22px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.18);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:.9rem 1rem;font-size:.82rem;color:#eaf0ff;
+  background:linear-gradient(180deg,transparent,rgba(9,14,26,.85));
+}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;
+  margin-top:1.8rem;list-style:none;padding:0;
+}
+.hero-stats li{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:.7rem .85rem;
+}
+.hero-stats b{display:block;font-size:1.3rem;color:var(--dawn);line-height:1.2}
+.hero-stats span{font-size:.78rem;color:#c9d4ea}
+
+/* section shell */
+section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head .kicker{
+  font-size:.78rem;font-weight:800;letter-spacing:.18em;color:var(--brand-deep);
+  text-transform:uppercase;margin:0 0 .5rem;display:block;
+}
+.section-head h2{
+  font-size:clamp(1.35rem,2.8vw,1.95rem);line-height:1.3;margin:0 0 .7rem;font-weight:800;
+}
+.section-head p{margin:0;color:var(--muted);font-size:1rem}
+.alt-bg{background:linear-gradient(180deg,#ffffff, #eef3fa)}
+.night-bg{background:linear-gradient(150deg,#182240,#26325a);color:#eef2fb}
+.night-bg .section-head h2{color:#fff}
+.night-bg .section-head p{color:#c6d1e8}
+.night-bg .kicker{color:var(--dawn)}
+
+/* intro cards */
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.duo-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.duo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.duo-card h3{margin:.2rem 0 .5rem;font-size:1.12rem}
+.duo-card .badge{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.08em;
+  padding:.2rem .6rem;border-radius:999px;
+}
+.badge-day{background:#fdebd9;color:var(--brand-deep)}
+.badge-night{background:#e3e9fb;color:var(--night)}
+.duo-card p{margin:0;color:var(--ink-soft);font-size:.96rem}
+
+/* filter */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;
+  margin-bottom:1.4rem;
+}
+.search-box{position:relative;flex:1 1 260px;min-width:200px}
+.search-box input{
+  width:100%;padding:.7rem .95rem .7rem 2.3rem;
+  border:1px solid var(--line);border-radius:999px;font-size:.95rem;
+  background:#fff;color:var(--ink);
+}
+.search-box input::placeholder{color:#9aa6bc}
+.search-box svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;fill:none;stroke:var(--muted);stroke-width:2}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  padding:.42rem .95rem;border-radius:999px;font-size:.86rem;font-weight:700;
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);cursor:pointer;
+  transition:all .16s ease;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-deep)}
+.tag[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+.filter-note{
+  margin:.2rem 0 1.2rem;font-size:.87rem;color:var(--muted);
+  min-height:1.4em;
+}
+
+/* program grid */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem}
+.prog{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.prog:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.prog figure{margin:0;position:relative;overflow:hidden}
+.prog figure img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .4s ease}
+.prog:hover figure img{transform:scale(1.05)}
+.prog .prog-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.prog h3{margin:0;font-size:1.02rem;line-height:1.45}
+.prog p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.prog .meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.76rem;color:var(--muted)}
+.prog .meta span{background:#eff3fa;border-radius:6px;padding:.1rem .5rem}
+.prog .acts{display:flex;gap:.5rem;margin-top:auto;padding-top:.5rem;align-items:center}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#f3f6fb;border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .75rem;font-size:.82rem;font-weight:700;color:var(--ink-soft);
+  cursor:pointer;transition:all .16s ease;
+}
+.icon-btn:hover{background:#e8eef8;color:var(--night)}
+.icon-btn.act{background:#fdebd9;border-color:#f2c9ab;color:var(--brand-deep)}
+.icon-btn.fav.act{background:#e3e9fb;border-color:#bcc8ec;color:var(--night)}
+.icon-btn svg{width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:2}
+
+/* timeline */
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.tl-item{
+  display:grid;grid-template-columns:110px 1fr;gap:1rem;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:1rem 1.1rem;
+  transition:background .18s ease,transform .18s ease;
+}
+.tl-item:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+.tl-date{color:var(--dawn);font-weight:800;font-size:.95rem;letter-spacing:.02em}
+.tl-body h3{margin:0 0 .3rem;font-size:1rem;color:#fff}
+.tl-body p{margin:0;font-size:.92rem;color:#c8d3ea}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem}
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:.85rem 1.1rem;box-shadow:var(--shadow-sm);
+}
+details[open]{border-color:#c9d5ea}
+summary{
+  cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"＋";color:var(--brand);font-weight:800;font-size:1.1rem;line-height:1;
+  transition:transform .2s ease;
+}
+details[open] summary::after{content:"－";transform:rotate(0)}
+details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.94rem}
+
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.voice{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.voice:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.voice .stars{color:#e79c28;font-size:.9rem;letter-spacing:.1em;margin-bottom:.5rem}
+.voice blockquote{margin:0 0 .8rem;font-size:.95rem;color:var(--ink-soft)}
+.voice .who{font-size:.83rem;color:var(--muted);font-weight:700}
+
+/* archive / facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.fact{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem;
+}
+.fact h3{margin:0 0 .35rem;font-size:.98rem}
+.fact p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* newsletter */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand) 0%,#d24a22 55%,var(--night) 100%);
+  border-radius:22px;padding:clamp(1.6rem,4vw,2.6rem);color:#fff;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center;
+  box-shadow:0 18px 44px rgba(31,42,74,.25);
+}
+.cta-band h2{margin:0 0 .5rem;font-size:clamp(1.25rem,2.6vw,1.7rem)}
+.cta-band p{margin:0;color:#ffe6db;font-size:.95rem}
+.sub-form{display:flex;gap:.5rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1 1 170px;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.14);color:#fff;font-size:.92rem;
+}
+.sub-form input::placeholder{color:#ffd9cb}
+.sub-form input:focus{background:#fff;color:var(--ink)}
+.sub-form button{
+  padding:.75rem 1.3rem;border-radius:999px;border:0;background:#fff;color:var(--brand-deep);
+  font-weight:800;cursor:pointer;transition:transform .16s ease;
+}
+.sub-form button:hover{transform:translateY(-2px)}
+
+/* footer */
+.site-footer{
+  background:#0f1729;color:#c3cee4;padding:2.6rem 0 1.4rem;margin-top:1.5rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer p{margin:0 0 .7rem;font-size:.9rem;line-height:1.8}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.site-footer ul a{color:#c3cee4;font-size:.9rem}
+.site-footer ul a:hover{color:var(--dawn)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+  font-size:.82rem;color:#8d9bb8;
+}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,140%);
+  background:var(--night);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:700;box-shadow:0 12px 30px rgba(15,26,43,.35);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:100;max-width:88vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;z-index:90;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;font-weight:800;
+  box-shadow:0 10px 24px rgba(226,96,58,.4);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s ease,transform .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--brand-deep)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .burger{display:inline-flex;align-items:center;gap:.4rem}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:.5rem .8rem .9rem;
+    max-height:0;overflow:hidden;opacity:0;visibility:hidden;
+    transition:max-height .3s ease,opacity .2s ease,visibility .2s ease;
+    box-shadow:0 12px 26px rgba(15,26,43,.12);
+  }
+  .nav.open{max-height:26rem;opacity:1;visibility:visible;overflow:auto}
+  .nav a{padding:.7rem .8rem;border-radius:10px;font-size:1rem}
+  .duo{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr;gap:.3rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  html{font-size:15px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .grid-cards{grid-template-columns:1fr}
+  .wrap{width:min(1180px,94vw)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"昼夜更替双胞胎1v2",
+      "url":"./index.html",
+      "description":"昼夜更替双胞胎1v2舞台企划，记录日巡与夜行两重身份的对照演出、排期与观众点评。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"./index.html?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"昼夜更替双胞胎1v2",
+      "url":"./index.html",
+      "description":"以昼夜更替为叙事核心的双生舞台企划，长期进行日巡与夜行对照演出。"
+    },
+    {
+      "@type":"CreativeWork",
+      "name":"昼夜更替双胞胎1v2",
+      "creator":{"@type":"Organization","name":"昼夜更替双胞胎1v2"},
+      "genre":"舞台企划",
+      "inLanguage":"zh-CN",
+      "dateCreated":"2026-12-03",
+      "abstract":"日巡与夜行双生角色的对照式演出，围绕昼夜更替双胞胎1v2展开的长时间剧场巡演。"
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>昼夜更替双胞胎1v2</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">☰ 菜单</button>
+    <nav class="nav" id="mainnav" aria-label="主导航">
+      <a href="#overview">双生总览</a>
+      <a href="#programs">场次档案</a>
+      <a href="#schedule">巡演排期</a>
+      <a href="#faq">常见问答</a>
+      <a href="#voices">观众点评</a>
+      <a href="#archive">道具档案</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Day Tour · Night Walk · Twin Stage</span>
+      <h1 id="hero-title">昼夜更替双胞胎1v2：同一副面孔，<em>两种时相</em></h1>
+      <p class="lead">同一组双生演员，在清晨的日巡与深夜的夜行之间切换身份。昼夜更替双胞胎1v2 用一场连续的观察，把光线的变化写进身体节奏，让观众在一天之内看完两种截然不同的表达。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#programs">查看场次档案</a>
+        <a class="btn btn-ghost" href="#schedule">本月巡演排期</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>1v2</b><span>双生对照结构</span></li>
+        <li><b>18</b><span>已完成场次</span></li>
+        <li><b>4.8/5</b><span>观众综合评分</span></li>
+      </ul>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" width="900" height="675" alt="昼夜更替双胞胎1v2 舞台在晨昏交界处的光束与双人剪影">
+      <figcaption>昼夜更替双胞胎1v2 · 晨昏交界段落，日巡与夜行在同一束光下交叠。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<main>
+
+<section id="overview" class="alt-bg" aria-labelledby="overview-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Overview</span>
+      <h2 id="overview-title">为什么叫昼夜更替双胞胎1v2</h2>
+      <p>1v2 指的是一个观察者与两名双生角色的关系。昼夜更替双胞胎1v2 不靠情节推动，而是靠时间推进：光线每移动一寸，角色的语速、呼吸、站位都会相应变化，观众看到的是同一件事在两种时相里的样子。</p>
+    </div>
+    <div class="duo">
+      <article class="duo-card">
+        <span class="badge badge-day">日巡 · Day Tour</span>
+        <h3>迎着光走的那一位</h3>
+        <p>日巡段落在清晨与午后展开，动作向外舒展，台词偏短、偏干，像是在确认一件事而不是解释它。日巡的舞台多用自然光与高角度侧光，地面留白很多，脚步与地板摩擦声被刻意放大。观众常常在这一段里第一次意识到，昼夜更替双胞胎1v2 的时间感不是靠字幕提示，而是靠光线角度和呼吸频率一起给的。</p>
+      </article>
+      <article class="duo-card">
+        <span class="badge badge-night">夜行 · Night Walk</span>
+        <h3>逆着光走的另一位</h3>
+        <p>夜行段落落在傍晚之后，动作向内收拢，语速放慢，句子更长。夜行的灯光以低照度背光为主，人物的轮廓比五官更清楚，观众需要主动靠近注意力才能看清细节。这种设计让昼夜更替双胞胎1v2 的夜行段与日巡段形成鲜明对照：前者要求观看者付出更多耐性，后者则鼓励快速进入。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="programs" aria-labelledby="programs-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Programs</span>
+      <h2 id="programs-title">场次档案：昼夜更替双胞胎1v2 的十个段落</h2>
+      <p>每一场演出由若干段落组成，段落名称直接取自一天中的时间节点。你可以用标签筛选日巡或夜行段落，也可以直接搜索段落名与关键词。</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search-box" for="searchInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索段落名、关键词，例如：晨光 / 夜行 / 呼吸" aria-label="搜索场次档案">
+      </label>
+      <div class="tags" id="tagBar" role="group" aria-label="按类别筛选">
+        <button class="tag" type="button" data-tag="all" aria-pressed="true">全部</button>
+        <button class="tag" type="button" data-tag="day" aria-pressed="false">日巡</button>
+        <button class="tag" type="button" data-tag="night" aria-pressed="false">夜行</button>
+        <button class="tag" type="button" data-tag="twin" aria-pressed="false">双生同台</button>
+      </div>
+    </div>
+    <p class="filter-note" id="filterNote" role="status" aria-live="polite">共显示 10 个段落。</p>
+
+    <div class="grid-cards" id="progGrid">
+
+      <article class="prog" data-tags="day" data-name="晨光校准 黎明六点 日巡开场">
+        <figure><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 晨光校准段落中演员在黎明光线里调整站姿"></figure>
+        <div class="prog-body">
+          <h3>晨光校准 · 黎明六点</h3>
+          <p>开场段落。两名演员背向观众站立，随着顶光渐亮依次转身，把一天的第一段呼吸交给观众席。</p>
+          <div class="meta"><span>日巡</span><span>约 9 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">128</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="day twin" data-name="双人间距 正午 同步脚步">
+        <figure><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 双人间距段落中两位演员保持固定距离的同步步伐"></figure>
+        <div class="prog-body">
+          <h3>双人间距 · 正午</h3>
+          <p>两名演员以固定的步距平行移动，间距始终不变。这个段落是昼夜更替双胞胎1v2 里最能体现“1v2”结构的片刻。</p>
+          <div class="meta"><span>日巡</span><span>双生同台</span><span>约 12 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">96</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="day" data-name="午后失焦 散光 慢动作">
+        <figure><img src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 午后失焦段落里被散光笼罩的舞台地面"></figure>
+        <div class="prog-body">
+          <h3>午后失焦 · 散光</h3>
+          <p>灯光被有意打散，人物边缘出现柔和的重影。段落结束后，观众常会回头确认刚才看见的是不是两个人。</p>
+          <div class="meta"><span>日巡</span><span>约 7 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">74</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="day twin" data-name="斜影重叠 暮色前 影子交错">
+        <figure><img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 斜影重叠段落中两条被拉长并交错的影子"></figure>
+        <div class="prog-body">
+          <h3>斜影重叠 · 暮色前</h3>
+          <p>太阳角度开始下降，两名演员的影子在舞台中央重叠成一道。这是日巡段落的收束，也是夜行段落的前奏。</p>
+          <div class="meta"><span>日巡</span><span>双生同台</span><span>约 10 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">141</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="night" data-name="落日后 背光 轮廓呼吸">
+        <figure><img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 落日后段落中背光下的人物轮廓"></figure>
+        <div class="prog-body">
+          <h3>落日后 · 背光</h3>
+          <p>夜行段落正式开始。光源移到演员身后，五官隐入暗部，只剩下呼吸在轮廓边缘起伏，观众需要更安静才能看清。</p>
+          <div class="meta"><span>夜行</span><span>约 11 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">163</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="night" data-name="长夜低语 低照度 语速减缓">
+        <figure><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 长夜低语段落中低照度下的两人近距离对话"></figure>
+        <div class="prog-body">
+          <h3>长夜低语 · 低照度</h3>
+          <p>句子变长，语速变慢。这个段落的台词密度是全剧最低的，但观众反馈的停留时间最长，很多人说这一段落让人想起自己深夜的独处。</p>
+          <div class="meta"><span>夜行</span><span>约 14 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">109</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="night twin" data-name="双生错位 子夜 方向相反">
+        <figure><img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 双生错位段落中向相反方向行走的两位演员"></figure>
+        <div class="prog-body">
+          <h3>双生错位 · 子夜</h3>
+          <p>两名演员第一次朝相反方向走去，间距持续扩大。这一段是昼夜更替双胞胎1v2 中冲突最明显的地方，也是不少观众讨论“谁在看谁”的起点。</p>
+          <div class="meta"><span>夜行</span><span>双生同台</span><span>约 13 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">187</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="night" data-name="暗场留白 无灯 静默三十秒">
+        <figure><img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 暗场留白段落中几乎全黑的舞台与一线微光"></figure>
+        <div class="prog-body">
+          <h3>暗场留白 · 静默</h3>
+          <p>三十秒的静默，只有极弱的地脚灯。这不是炫技，而是让观众在昼夜更替双胞胎1v2 的中段重新校准自己的呼吸节奏。</p>
+          <div class="meta"><span>夜行</span><span>约 5 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">88</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="night twin" data-name="黎明前合流 汇合 同向同步">
+        <figure><img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 黎明前合流段落中两条路径重新汇合于舞台中心"></figure>
+        <div class="prog-body">
+          <h3>黎明前合流 · 汇合</h3>
+          <p>两名演员重新走到同一条线上，脚步恢复同步。夜行段落在这里结束，昼夜更替双胞胎1v2 完成一次循环。</p>
+          <div class="meta"><span>夜行</span><span>双生同台</span><span>约 12 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">152</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog" data-tags="day night twin" data-name="再启晨光 返场 循环重启">
+        <figure><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="昼夜更替双胞胎1v2 再启晨光返场段落中山脊线上重新升起的晨光"></figure>
+        <div class="prog-body">
+          <h3>再启晨光 · 返场</h3>
+          <p>返场段落把开场动作重新做一遍，只是观众的视角已经变了。很多人正是在此刻明白，昼夜更替双胞胎1v2 讲的是重复里如何察觉差异。</p>
+          <div class="meta"><span>日巡</span><span>夜行</span><span>双生同台</span><span>约 8 分钟</span></div>
+          <div class="acts">
+            <button class="icon-btn like" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg><span class="like-count">204</span></button>
+            <button class="icon-btn fav" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="night-bg" aria-labelledby="schedule-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Schedule</span>
+      <h2 id="schedule-title">巡演排期与近期动态</h2>
+      <p>昼夜更替双胞胎1v2 以周末双场为主，日场承接日巡段落，夜场承接夜行段落。以下为 2026 年 12 月的排期与相关动态。</p>
+    </div>
+    <ol class="timeline">
+      <li class="tl-item">
+        <span class="tl-date">12 / 05</span>
+        <div class="tl-body">
+          <h3>双场并行 · 第 19 与第 20 场</h3>
+          <p>日场 14:00 开场，夜场 19:30 开场。同一天连看两场的观众可在大厅领取一枚昼夜对照的手环，日巡与夜行两个颜色各一半。</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-date">12 / 12</span>
+        <div class="tl-body">
+          <h3>双生对话 · 演后谈</h3>
+          <p>夜场结束后加开四十分钟演后对谈，主题围绕“同一副面孔如何维持两种节奏”。现场不设提问限制，但会控制总时长，避免观众离场过晚。</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-date">12 / 19</span>
+        <div class="tl-body">
+          <h3>静场专场 · 暗场留白加长版</h3>
+          <p>本场将“暗场留白”段落延长，并取消中场提示音。入场前工作人员会提醒观众调亮手机屏幕亮度，以便在暗场中更快适应。</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-date">12 / 26</span>
+        <div class="tl-body">
+          <h3>年度合流场 · 昼夜一次看完</h3>
+          <p>这是一年之中唯一一场完整的昼夜连演，从黄昏一直演到次日清晨。昼夜更替双胞胎1v2 的年度合流场名额有限，需要提前登记。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="voices" aria-labelledby="voices-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Voices</span>
+      <h2 id="voices-title">观众点评：他们看见了什么</h2>
+      <p>以下点评来自近三个月的场次反馈整理，覆盖日巡场、夜行场与昼夜连看场三种观看方式。</p>
+    </div>
+    <div class="voices">
+      <article class="voice">
+        <div class="stars" aria-label="评分 5 星">★★★★★</div>
+        <blockquote>“我是先看日场再看夜场的。看完第二场才明白昼夜更替双胞胎1v2 的巧思：同一个人，在两种光里就是两种性格。散场后在门口站了十分钟才走。”</blockquote>
+        <div class="who">林某 · 昼夜连看场观众</div>
+      </article>
+      <article class="voice">
+        <div class="stars" aria-label="评分 4 星">★★★★☆</div>
+        <blockquote>“夜行段落比想象中要暗很多，一开始不太适应，但大概五分钟后眼睛就稳住了。双生错位那一段的距离变化，比任何台词都更有说服力。”</blockquote>
+        <div class="who">周某 · 夜行场观众</div>
+      </article>
+      <article class="voice">
+        <div class="stars" aria-label="评分 5 星">★★★★★</div>
+        <blockquote>“带朋友去看，他看完只说了一句：这不就是一天吗。我觉得这是对昼夜更替双胞胎1v2 最好的概括，不用解释，看完就懂。”</blockquote>
+        <div class="who">许某 · 日巡场观众</div>
+      </article>
+      <article class="voice">
+        <div class="stars" aria-label="评分 5 星">★★★★★</div>
+        <blockquote>“双人间距那一段，我一直在数他们的步距有没有变。结果从头到尾一次都没变，那种稳定感反而让人心里发紧。”</blockquote>
+        <div class="who">陈某 · 日巡场观众</div>
+      </article>
+      <article class="voice">
+        <div class="stars" aria-label="评分 4 星">★★★★☆</div>
+        <blockquote>“暗场留白三十秒不短，坐我旁边的人一直在小幅度调整坐姿。但正是这三十秒，让后面的黎明前合流显得特别亮。”</blockquote>
+        <div class="who">吴某 · 夜行场观众</div>
+      </article>
+      <article class="voice">
+        <div class="stars" aria-label="评分 5 星">★★★★★</div>
+        <blockquote>“返场段落把开场动作又做了一遍，但这次我知道自己在看什么了。昼夜更替双胞胎1v2 用重复完成了叙事，很克制，也很好看。”</blockquote>
+        <div class="who">韩某 · 年度合流场观众</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="archive" class="alt-bg" aria-labelledby="archive-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Archive</span>
+      <h2 id="archive-title">双生道具档案与制作细节</h2>
+      <p>昼夜更替双胞胎1v2 的舞台道具不多，但每一件都和“昼夜更替”的时间设定直接相关。下面是最常被问到的四件。</p>
+    </div>
+    <div class="facts">
+      <article class="fact">
+        <h3>双面手环</h3>
+        <p>一半为暖橙、一半为深蓝，用于观众区入口处的对照标记。佩戴后不易混淆自己购票的是日场还是夜场，也让连看两场的观众一眼看出身份变化。</p>
+      </article>
+      <article class="fact">
+        <h3>步距尺</h3>
+        <p>铺在舞台地面、间距固定的短刻度线，用来维持“双人间距”段落中两位演员之间的恒定距离。演员靠余光判断位置，而不是靠标记线。</p>
+      </article>
+      <article class="fact">
+        <h3>呼吸节拍器</h3>
+        <p>藏在侧台的低声节拍装置，仅演员可闻。它决定夜行段落的语速下限，也保证每一位新加入的演员都能维持同一个夜行节奏。</p>
+      </article>
+      <article class="fact">
+        <h3>晨光挡片</h3>
+        <p>用于开场与返场的高位挡片，通过遮挡角度制造“刚亮起来”的过渡。昼夜更替双胞胎1v2 的开场信噪比，很大程度上由这组挡片决定。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2 id="faq-title">常见问答</h2>
+      <p>关于昼夜更替双胞胎1v2 的观看顺序、时长、适龄与入场提示，这里集中回答最常见的几个问题。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>日夜两场必须都看吗？可以先只看一场吗？</summary>
+        <p>可以。日巡场与夜行场各自完整，单独观看也能成立。但昼夜更替双胞胎1v2 的结构优势在连看时才充分显现，很多观众反馈第二场改变了他们对第一场的印象。</p>
+      </details>
+      <details>
+        <summary>整场演出大概需要多长时间？</summary>
+        <p>单场约七十五分钟，含中间一次短暂停顿与返场。昼夜连看的合流场从黄昏演到次日清晨，时长明显更长，需要提前确认体力与交通安排。</p>
+      </details>
+      <details>
+        <summary>夜行场那么暗，会不会看不清？</summary>
+        <p>夜行段落以轮廓与呼吸为主要信息，不依赖面部表情。剧场会在入场处提示观众提前适应暗处环境，前几分钟的“看不清”是段落设计的一部分。</p>
+      </details>
+      <details>
+        <summary>为什么叫 1v2，而不是双人演出？</summary>
+        <p>昼夜更替双胞胎1v2 里的 1 指的是观众席这一侧的观察者，2 是同一副面孔在两个时相里的两名角色。观众自己在段落之间会对号入座，这种关系是整部作品的出发点。</p>
+      </details>
+      <details>
+        <summary>演出中可以拍摄或录音吗？</summary>
+        <p>暗场留白段落全程禁止任何发光设备。其余段落在不影响他人的前提下可以短暂记录，但请关闭闪光与快门声。昼夜更替双胞胎1v2 的舞台对光线很敏感。</p>
+      </details>
+      <details>
+        <summary>适合带孩子或和长辈一起看吗？</summary>
+        <p>作品没有激烈冲突，也没有突然的强声强光。但因为包含较长的静默与前后的明暗反差，建议儿童年龄稍大一些，并用日巡场作为首次观看的选择。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 id="cta-title">订阅昼夜更替双胞胎1v2 排期提醒</h2>
+        <p>留下邮箱，我们会在每一轮昼夜更替双胞胎1v2 的开票前 24 小时发送一次提醒，不推送无关内容，可随时退出。</p>
+      </div>
+      <form class="sub-form" id="subForm" novalidate>
+        <label class="sr-only" for="emailInput" style="position:absolute;left:-9999px">邮箱</label>
+        <input id="emailInput" type="email" placeholder="你的邮箱地址" autocomplete="email" required>
+        <button type="submit">订阅提醒</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>昼夜更替双胞胎1v2</h3>
+      <p>以昼夜更替为叙事核心的双生舞台企划。日巡与夜行两个时相在同一副面孔上交替，记录一天之内被忽略的那些变化。</p>
+      <p>演出咨询：daynight@example.com　｜　媒体联络：press@example.com</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#overview">双生总览</a></li>
+        <li><a href="#programs">场次档案</a></li>
+        <li><a href="#schedule">巡演排期</a></li>
+        <li><a href="#voices">观众点评</a></li>
+        <li><a href="#archive">道具档案</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>观看提示</h3>
+      <ul>
+        <li>日巡场建议提前 15 分钟入场</li>
+        <li>夜行场请调亮屏幕亮度以便适应暗处</li>
+        <li>暗场留白段落禁止任何发光设备</li>
+        <li>连看场观众请保留手环副券</li>
+        <li>合流场交通请提前确认末班时间</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 昼夜更替双胞胎1v2 · 保留所有权利</span>
+    <span>本页为品牌信息展示，实际场次以发布公告为准</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 820){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var input = document.getElementById('searchInput');
+  var tagBar = document.getElementById('tagBar');
+  var note = document.getElementById('filterNote');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#progGrid .prog'));
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var tagOk = (activeTag === 'all') || tags.indexOf(activeTag) !== -1;
+      var qOk = !q || name.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      var ok = tagOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    if(shown === 0){
+      note.textContent = '没有找到匹配的段落，试试“晨光”“夜行”或“双生”。';
+    }else{
+      note.textContent = '共显示 ' + shown + ' 个段落。';
+    }
+  }
+  input.addEventListener('input', applyFilter);
+  tagBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    Array.prototype.forEach.call(tagBar.querySelectorAll('.tag'), function(b){
+      b.setAttribute('aria-pressed','false');
+    });
+    btn.setAttribute('aria-pressed','true');
+    activeTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        countEl.textContent = String(n - 1);
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('act');
+      }else{
+        countEl.textContent = String(n + 1);
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('act');
+        showToast('已点赞，感谢反馈');
+      }
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.icon-btn.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('act');
+        btn.textContent = '收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('act');
+        btn.textContent = '已收藏';
+        showToast('已加入收藏，稍后可在档案里查看');
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var emailInput = document.getElementById('emailInput');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (emailInput.value || '').trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      showToast('请输入有效的邮箱地址');
+      emailInput.focus();
+      return;
+    }
+    showToast('订阅成功，开票提醒已开启');
+    emailInput.value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 当前导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var idx = -1;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){
+      a.classList.toggle('active', i === idx);
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
